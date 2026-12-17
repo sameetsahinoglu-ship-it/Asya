@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Asya için birkaç soru</title>
+<meta name="claude:search" content="Asya için hazırlanmış, lacivert arka planlı küçük bir soru oyunu. Her soruda üç şık var, cevap verdikçe sıradaki soruya geçilir. Sonda Instagram mesajına yönlendirir. Barışma sayfası, romantik mini anket gibi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{--bg:#0b1a3a;--panel:#12254f;--line:#2a4380;--ink:#f3f0e8;--soft:#aab6d3;--accent:#f2c4a0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.wrap{width:100%;max-width:460px}
+.dots{display:flex;gap:6px;margin-bottom:28px}
+.dots i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.9rem;line-height:1.25;margin:0 0 26px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;font:inherit;font-size:1.02rem;cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none}
+.opt:active{transform:scale(.98)}
+p.note{color:var(--soft);font-size:.95rem;line-height:1.5}
+.go{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#1a2548;font-weight:600;padding:16px;border-radius:14px;margin-top:20px;font-size:1.05rem}
+.fade{animation:f .35s ease}
+@keyframes f{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var IG="https://ig.me/m/smtshnoglu";
+var MSG="Ben seni affettim 🤍";
+var Q=[
+ {q:"Merhaba Asya, nasılsın? Çok merak ettim.",o:["İyiyim, sağ ol","Fena değilim, biraz düşünceliyim","Pek iyi sayılmam"]},
+ {q:"Bu aralar aklına en çok ne geliyor?",o:["Birlikte güldüğümüz günler","Konuşmamız gereken şeyler","Biraz sessizlik istiyorum"]},
+ {q:"Bir konuşma seni biraz yumuşatır mı?",o:["Evet, dinlemeye hazırım","Sakin bir şekilde olursa olur","Önce biraz zamana ihtiyacım var"]},
+ {q:"Sence iki insanı bir arada tutan en önemli şey ne?",o:["Anlayış ve sabır","Dürüstlük","Birbirine bir şans daha vermek"]},
+ {q:"Son soru: Beni affettin mi?",o:["Evet, affettim 🤍","Biraz daha zamana ihtiyacım var","Henüz değil"],last:true}
+];
+var i=0,app=document.getElementById("app");
+function dots(){var s='<div class="dots">';for(var k=0;k<Q.length;k++)s+='<i class="'+(k<=i?'on':'')+'"></i>';return s+'</div>'}
+function show(){
+ var c=Q[i],h='<div class="fade">'+dots()+'<h1>'+c.q+'</h1>';
+ c.o.forEach(function(t,k){h+='<button class="opt" data-k="'+k+'">'+t+'</button>'});
+ app.innerHTML=h+'</div>';
+ app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+}
+function pick(k){
+ if(Q[i].last){ if(k===0)yes(); else wait(); return }
+ i++;show();
+}
+function yes(){
+ try{navigator.clipboard.writeText(MSG)}catch(e){}
+ app.innerHTML='<div class="fade"><h1>Teşekkür ederim, Asya. 🤍</h1><p class="note">Aşağıdaki butona dokununca Instagram’da mesaj ekranı açılır. Mesaj kopyalandı: yapıştırıp gönderebilirsin.</p><p class="note"><b>“'+MSG+'”</b></p><a class="go" href="'+IG+'" target="_blank" rel="noopener">Instagram’da mesaj gönder</a></div>';
+}
+function wait(){
+ app.innerHTML='<div class="fade"><h1>Anlıyorum. Acele yok.</h1><p class="note">Hazır olduğunda buradayım.</p><button class="opt" id="r">Soruya geri dön</button></div>';
+ document.getElementById("r").onclick=show;
+}
+show();
+</script>
+</body>
+</html>
